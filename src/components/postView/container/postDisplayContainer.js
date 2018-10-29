@@ -29,10 +29,9 @@ class PostDisplayContainer extends Component {
   // Component Functions
 
   render() {
-    // eslint-disable-next-line
-    //    const {} = this.props;
+    const { post } = this.props;
 
-    return <PostDisplayView />;
+    return <PostDisplayView post={post} />;
   }
 }
 
