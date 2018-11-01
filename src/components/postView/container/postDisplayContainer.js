@@ -1,11 +1,13 @@
 import React, { Component } from 'react';
 // import { connect } from 'react-redux';
+import { withNavigation } from 'react-navigation';
 
 // Services and Actions
 
 // Middleware
 
 // Constants
+import { default as ROUTES } from '../../../constants/routeNames';
 
 // Utilities
 
@@ -27,12 +29,28 @@ class PostDisplayContainer extends Component {
   // Component Life Cycle Functions
 
   // Component Functions
+  _handleVotersPress = (activeVotes) => {
+    const { navigation } = this.props;
+
+    navigation.navigate({
+      routeName: ROUTES.SCREENS.VOTERS,
+      params: {
+        activeVotes,
+      },
+    });
+  };
 
   render() {
     const { post, currentUser } = this.props;
 
-    return <PostDisplayView currentUser={currentUser} post={post} />;
+    return (
+      <PostDisplayView
+        handleVotersPress={this._handleVotersPress}
+        currentUser={currentUser}
+        post={post}
+      />
+    );
   }
 }
 
-export default PostDisplayContainer;
+export default withNavigation(PostDisplayContainer);

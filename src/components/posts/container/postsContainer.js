@@ -1,14 +1,4 @@
 import React, { Component } from 'react';
-import { withNavigation } from 'react-navigation';
-
-// Services and Actions
-
-// Middleware
-
-// Constants
-import { default as ROUTES } from '../../../constants/routeNames';
-
-// Utilities
 
 // Component
 import { PostsView } from '..';
@@ -29,42 +19,9 @@ class PostsContainer extends Component {
 
   // Component Functions
 
-  _handleOnUserPress = (username) => {
-    const { navigation } = this.props;
-
-    navigation.navigate({
-      routeName: ROUTES.SCREENS.PROFILE,
-      params: {
-        username,
-      },
-      key: username + Math.random() * 100,
-    });
-  };
-
-  _handleOnContentPress = (author, permlink) => {
-    const { navigation } = this.props;
-
-    if (author && permlink) {
-      navigation.navigate({
-        routeName: ROUTES.SCREENS.POST,
-        params: {
-          author,
-          permlink,
-        },
-        key: permlink,
-      });
-    }
-  };
-
   render() {
-    return (
-      <PostsView
-        handleOnUserPress={this._handleOnUserPress}
-        handleOnContentPress={this._handleOnContentPress}
-        {...this.props}
-      />
-    );
+    return <PostsView {...this.props} />;
   }
 }
 
-export default withNavigation(PostsContainer);
+export default PostsContainer;
