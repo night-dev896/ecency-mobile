@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import {
-  Animated, Easing, TouchableOpacity, View,
+  Animated, Easing, TouchableOpacity, View, Platform,
 } from 'react-native';
 import { Icon } from '../../icon';
 
@@ -116,8 +116,7 @@ class PostButtonView extends Component {
       outputRange: ['0deg', '45deg'],
     });
 
-    const { handleSubButtonPress } = this.props;
-
+    const { handleSubButtonPress, handleButtonCollapse } = this.props;
     return (
       <View style={styles.postButtonWrapper}>
         <SubPostButton
@@ -147,7 +146,10 @@ class PostButtonView extends Component {
           icon="camera"
           onPress={() => handleSubButtonPress(ROUTES.SCREENS.EDITOR, 'image')}
         />
-        <TouchableOpacity onPress={() => this._toggleView()} activeOpacity={1}>
+        <TouchableOpacity
+          onPress={() => (Platform.OS === 'ios' ? this._toggleView() : handleButtonCollapse())}
+          activeOpacity={1}
+        >
           <Animated.View
             style={[
               styles.postButton,
