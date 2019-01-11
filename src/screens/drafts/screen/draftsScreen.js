@@ -100,7 +100,7 @@ class DraftsScreen extends Component {
         />
 
         <ScrollableTabView
-          style={styles.tabView}
+          style={globalStyles.tabView}
           renderTabBar={() => (
             <TabBar
               style={styles.tabbar}
