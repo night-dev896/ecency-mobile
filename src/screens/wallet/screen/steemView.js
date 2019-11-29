@@ -6,7 +6,7 @@ import { SteemWalletContainer, AccountContainer } from '../../../containers';
 
 import globalStyles from '../../../globalStyles';
 
-const SteeemView = ({ handleOnSelected, index, currentIndex }) => (
+const SteemView = ({ handleOnSelected, index, currentIndex }) => (
   <View style={globalStyles.swipeItemWrapper}>
     <AccountContainer>
       {({ currentAccount }) => (
@@ -36,7 +36,11 @@ const SteeemView = ({ handleOnSelected, index, currentIndex }) => (
               unclaimedBalance={0}
               userBalance={[
                 { balance: steemBalance, nameKey: 'steem', options: steemDropdown },
-                { balance: steemSavingBalance, nameKey: 'saving', options: savingSteemDropdown },
+                {
+                  balance: steemSavingBalance,
+                  nameKey: 'savingsteem',
+                  options: savingSteemDropdown,
+                },
               ]}
               handleOnDropdownSelected={option => navigate(option, 'STEEM')}
               type="steem"
@@ -57,4 +61,4 @@ const SteeemView = ({ handleOnSelected, index, currentIndex }) => (
   </View>
 );
 
-export default SteeemView;
+export default SteemView;
