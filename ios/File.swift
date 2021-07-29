@@ -2,8 +2,7 @@
 //  File.swift
 //  Ecency
 //
-//  Created by Feruz Muradov on 2020-09-21.
-//  Copyright © 2020 Facebook. All rights reserved.
+//  Created by Feruz Muradov on 2021-07-29.
 //
 
 import Foundation
