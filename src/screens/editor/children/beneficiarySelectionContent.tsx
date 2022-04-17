@@ -10,16 +10,15 @@ import { useAppDispatch, useAppSelector } from '../../../hooks';
 import { BeneficiaryModal, FormInput, IconButton, TextButton } from '../../../components';
 import { Beneficiary } from '../../../redux/reducers/editorReducer';
 import { lookupAccounts } from '../../../providers/hive/dhive';
-import { TEMP_BENEFICIARIES_ID, POWER_DOWN_BENEFICIARIES_ID } from '../../../redux/constants/constants';
+import { TEMP_BENEFICIARIES_ID } from '../../../redux/constants/constants';
 import { removeBeneficiaries, setBeneficiaries as setBeneficiariesAction } from '../../../redux/actions/editorActions';
 
 interface BeneficiarySelectionContent {
   draftId:string;
   setDisableDone:(value:boolean)=>void;
-  powerDown?: boolean;
 }
 
-const BeneficiarySelectionContent = ({ draftId, setDisableDone, powerDown }) => {
+const BeneficiarySelectionContent = ({ draftId, setDisableDone}) => {
   const intl = useIntl();
   const dispatch = useAppDispatch();
 
@@ -36,11 +35,6 @@ const BeneficiarySelectionContent = ({ draftId, setDisableDone, powerDown }) => 
   const [isWeightValid, setIsWeightValid] = useState(false);
   const [newEditable, setNewEditable] = useState(false);
 
-  useEffect(() => {
-    if(powerDown){
-      readTempBeneficiaries();
-    }
-  },[]);
 
   useEffect(() => {
       readTempBeneficiaries();
@@ -53,7 +47,7 @@ const BeneficiarySelectionContent = ({ draftId, setDisableDone, powerDown }) => 
 
   const readTempBeneficiaries = async () => {
     if(beneficiariesMap){
-      const tempBeneficiaries = beneficiariesMap[powerDown ? POWER_DOWN_BENEFICIARIES_ID : draftId || TEMP_BENEFICIARIES_ID];
+      const tempBeneficiaries = beneficiariesMap[draftId || TEMP_BENEFICIARIES_ID];
       
       if (isArray(tempBeneficiaries) && tempBeneficiaries.length > 0) {
 
@@ -73,7 +67,7 @@ const BeneficiarySelectionContent = ({ draftId, setDisableDone, powerDown }) => 
 
 
   const _saveBeneficiaries = (value:Beneficiary[]) => {
-    dispatch(setBeneficiariesAction(powerDown ? POWER_DOWN_BENEFICIARIES_ID : draftId || TEMP_BENEFICIARIES_ID, value));
+    dispatch(setBeneficiariesAction(draftId || TEMP_BENEFICIARIES_ID, value));
   }
 
 
