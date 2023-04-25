@@ -25,7 +25,6 @@ export default EStyleSheet.create({
     backgroundColor: 'white',
     borderTopLeftRadius: 8,
     borderBottomLeftRadius: 8,
-    alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
   textValue: {} as TextStyle,

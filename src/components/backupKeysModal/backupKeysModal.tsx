@@ -6,6 +6,8 @@ import Modal from '../modal';
 import { TextBoxWithCopy } from '..';
 import { useAppSelector } from '../../hooks';
 import AUTH_TYPE from '../../constants/authType';
+import { decryptKey } from '../../utils/crypto';
+import { getDigitPinCode } from '../../providers/hive/dhive';
 
 interface BackupPrivateKeysModalProps {
   visible: boolean;
@@ -19,6 +21,8 @@ export const BackupPrivateKeysModal = ({
   const intl = useIntl();
 
   const currentAccount = useAppSelector((state) => state.account.currentAccount);
+  const pinCode = useAppSelector((state) => state.application.pin);
+  const digitPinCode = getDigitPinCode(pinCode);
 
   const _handleOnCloseSheet = () => {
     handleBackupKeysModalVisibility(false);
@@ -47,7 +51,7 @@ export const BackupPrivateKeysModal = ({
             intl.formatMessage({
               id: 'settings.backup_keys_modal.owner_key',
             }),
-            currentAccount?.local?.masterKey || '',
+            decryptKey(currentAccount?.local?.masterKey, digitPinCode) || '',
           )
         : null}
       {currentAccount?.local?.activeKey
@@ -55,7 +59,7 @@ export const BackupPrivateKeysModal = ({
             intl.formatMessage({
               id: 'settings.backup_keys_modal.active_key',
             }),
-            currentAccount?.local?.activeKey || '',
+            decryptKey(currentAccount?.local?.activeKey, digitPinCode) || '',
           )
         : null}
       {currentAccount?.local?.postingKey
@@ -63,7 +67,7 @@ export const BackupPrivateKeysModal = ({
             intl.formatMessage({
               id: 'settings.backup_keys_modal.posting_key',
             }),
-            currentAccount?.local?.postingKey || '',
+            decryptKey(currentAccount?.local?.postingKey, digitPinCode) || '',
           )
         : null}
       {currentAccount?.local?.memoKey
@@ -71,7 +75,7 @@ export const BackupPrivateKeysModal = ({
             intl.formatMessage({
               id: 'settings.backup_keys_modal.memo_key',
             }),
-            currentAccount?.local?.memoKey || '',
+            decryptKey(currentAccount?.local?.memoKey, digitPinCode) || '',
           )
         : null}
     </ScrollView>
