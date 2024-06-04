@@ -13,8 +13,15 @@ export default EStyleSheet.create({
     label:{
         fontSize:16,
         color:'$primaryDarkText',
-        marginTop:16,
+        marginTop:16
     } as TextStyle,
+    settingsTitle:{
+        fontWeight:'400',
+        fontSize:16,
+    },
+    settingsWrapper:{
+        marginTop:20
+    },
     addChoice:{
         paddingTop:12,
         color: "$primaryBlue",
@@ -34,7 +41,6 @@ export default EStyleSheet.create({
     optionsContainer:{
          position: 'absolute',
         top: 0, left: 0, right: 0, bottom: 0, 
-        padding:16,
         backgroundColor: '$primaryBackgroundColor' 
     }
 
