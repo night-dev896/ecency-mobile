@@ -10,13 +10,5 @@ export default EStyleSheet.create({
     backgroundColor: '$primaryBackgroundColor',
     minWidth: '$deviceWidth',
   },
-  tabbar: {
-    backgroundColor: '$primaryBackgroundColor',
-  },
-  tabbarLabel: {
-    color:'$primaryDarkText',
-  },
-  tabbarIndicator:{
-    backgroundColor:'$primaryBlue'
-  }
+
 });
