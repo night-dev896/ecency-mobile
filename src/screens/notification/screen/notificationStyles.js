@@ -5,13 +5,10 @@ export default EStyleSheet.create({
     flex: 1,
     backgroundColor: '$primaryLightBackground',
   },
-  tabbar: {
-    alignSelf: 'center',
-    backgroundColor: '$primaryBackgroundColor',
-  },
-  tabbarItem: {
-    flex: 1,
+  tabView:{
+    flex:1,
     backgroundColor: '$primaryBackgroundColor',
     minWidth: '$deviceWidth',
   },
+
 });
